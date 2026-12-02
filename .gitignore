@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Секреты
+.env
+
+# Окружения
+.venv/
+venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Результаты обучения 
+models/
+
+# ОС и IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Docker
+docker-compose.override.yml
