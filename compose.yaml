@@ -1,0 +1,9 @@
+services:
+  train:
+    build: 
+      context: ./docker_batch_03
+    environment:
+      AWS_ACCESS_KEY_ID: ${access_key}
+      AWS_SECRET_ACCESS_KEY: ${secret_key}
+    volumes:
+      - ./models:/models

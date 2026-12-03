@@ -1,3 +1,4 @@
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -244,3 +245,6 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
+
+# папка с моделью
+models/
