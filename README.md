@@ -17,6 +17,8 @@
 AWS_ACCESS_KEY_ID=...  
 AWS_SECRET_ACCESS_KEY=...
 ```
+Для воспроизводимости .ipynb надо раскоментарить строки с access и key через os.genenv 
+
 Выполните команду 
 ```
 docker compose up --build 
