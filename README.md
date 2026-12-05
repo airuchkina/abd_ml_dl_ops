@@ -48,6 +48,7 @@ curl -s -X POST http://localhost:8000/predict -H "Content-Type: application/json
   "property_type": "Entire rental unit",
   "room_type": "Entire home/apt"
 }'
+``` 
 Ожидаемый ответ
 ``` 
 {"predicted_price":189.56,"input":{"latitude":51.517917,"longitude":-0.074618,"accommodates":5,"bathrooms":1.0,"bedrooms":1.0,"beds":1.0,"minimum_nights":1,"neighbourhood_cleansed":"Tower Hamlets","property_type":"Entire rental unit","room_type":"Entire home/apt"}}
