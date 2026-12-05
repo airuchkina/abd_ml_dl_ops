@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY train.py .
 
-CMD ["python", "train.py"]
+CMD ["python", "-c", "import train"]

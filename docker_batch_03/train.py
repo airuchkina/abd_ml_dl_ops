@@ -33,17 +33,11 @@ def read_s3_csv(bucket, key):
 
 df = read_s3_csv(S3_BUCKET, S3_KEY)
 
-def add_dist_to_center(df):
-    df = df.copy()
-    df["dist_to_center"] = np.sqrt((df["latitude"] - 51.5074) ** 2 + (df["longitude"] + 0.1278) ** 2)
-    return df
-
 num_features = ["latitude", "longitude", "accommodates", "bathrooms", "bedrooms", "beds", "minimum_nights"]
 cat_features = ["neighbourhood_cleansed", "property_type", "room_type"]
 
 model = TransformedTargetRegressor(
     regressor=Pipeline([
-        ("features", FunctionTransformer(add_dist_to_center)),
         ("prep", ColumnTransformer([
             ("num", Pipeline([
                 ("impute", SimpleImputer(strategy="median")),
