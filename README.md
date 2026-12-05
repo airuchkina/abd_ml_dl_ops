@@ -3,6 +3,7 @@
 Обучение модели предсказания цены аренды жилья в Лондоне. Данные загружаются
 из Yandex Object Storage, обученная модель сохраняется в Docker volume.
 
+
 ## Задача
 
 По признакам объявления (район, тип жилья, число комнат и спальных мест,
@@ -18,7 +19,38 @@ AWS_SECRET_ACCESS_KEY=...
 ```
 Выполните команду 
 ```
-docker compose up --build train
+docker compose up --build 
 ```
 
-Модель сохраняется в папку `models/` через Docker volume
+Cервис `train` загружает подготовленные данные из
+S3-хранилища, обучает модель и сохраняет её в `model.pkl` в общий volume. Сервис `api`  загружает готовую модель из того же volume и
+предсказывает цену по признакам объявления через метод `POST /predict`
+
+## Тeстирование
+```
+curl http://localhost:8000/health
+```
+Ожидаемый ответ
+```
+{"status":"ok"}
+```
+Проверить конкретный вариант (из df.loc[[92]])
+```
+curl -s -X POST http://localhost:8000/predict -H "Content-Type: application/json" -d '{
+  "latitude": 51.517917,
+  "longitude": -0.074618,
+  "accommodates": 5,
+  "bathrooms": 1.0,
+  "bedrooms": 1.0,
+  "beds": 1.0,
+  "minimum_nights": 1.0,
+  "neighbourhood_cleansed": "Tower Hamlets",
+  "property_type": "Entire rental unit",
+  "room_type": "Entire home/apt"
+}'
+``` 
+Ожидаемый ответ
+``` 
+{"predicted_price":189.56,"input":{"latitude":51.517917,"longitude":-0.074618,"accommodates":5,"bathrooms":1.0,"bedrooms":1.0,"beds":1.0,"minimum_nights":1,"neighbourhood_cleansed":"Tower Hamlets","property_type":"Entire rental unit","room_type":"Entire home/apt"}}
+```
+Оригинальная цена: 192

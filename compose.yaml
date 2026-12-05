@@ -7,3 +7,15 @@ services:
       AWS_SECRET_ACCESS_KEY: ${secret_key}
     volumes:
       - ./models:/models
+
+  api:
+    build: ./api
+    environment:
+      MODEL_PATH: /models/model.pkl
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./models:/models
+    depends_on:
+      train:
+        condition: service_completed_successfully
