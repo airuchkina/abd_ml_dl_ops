@@ -14,7 +14,7 @@ from sklearn.model_selection import train_test_split
 
 
 S3_BUCKET = "mlops26-course-bucket"
-S3_KEY = "prepared/train.csv"
+S3_KEY = "prepared/listings.csv"
 
 ACCESS_KEY = os.environ["AWS_ACCESS_KEY_ID"] 
 KEY_ID = os.environ["AWS_SECRET_ACCESS_KEY"]
