@@ -235,8 +235,7 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 
-# Результаты обучения 
-models/
+
 
 # ОС и IDE
 .DS_Store
@@ -245,6 +244,3 @@ Thumbs.db
 
 # Docker
 docker-compose.override.yml
-
-# папка с моделью
-models/
