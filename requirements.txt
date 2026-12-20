@@ -1,0 +1,14 @@
+fastapi
+pydantic
+uvicorn
+
+numpy
+scikit-learn
+pandas
+scipy
+
+streamlit
+matplotlib
+pytest
+
+mlflow

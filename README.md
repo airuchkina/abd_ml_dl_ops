@@ -17,7 +17,6 @@
 AWS_ACCESS_KEY_ID=...  
 AWS_SECRET_ACCESS_KEY=...
 ```
-Для воспроизводимости .ipynb надо раскоментарить строки с access и key через os.genenv 
 
 Выполните команду 
 ```
@@ -59,6 +58,11 @@ curl -s -X POST http://localhost:8000/predict -H "Content-Type: application/json
 
 # Часть 2
 
+Установить зависимости из файла requirements.txt
+```
+pip install -r requirements.txt
+```
+
 ## тестирование
 Все проверки строятся на моделе models/model.pkl и небольшом срезе данных из s3 в tests/data/sample.csv
 
@@ -71,4 +75,10 @@ pytest -v
 - test_pipeline - Применение преобразований Pipeline (без потери строк), корректное количество предсказаний (по числу строк), предсказание на одной строке
 - test_save_load - Сериализация через joblib в tmp_path, обратная загрузка, совпадение предсказаний до и после
 - test_api - POST /predict возвращает 200 и положительную цену; невалидный JSON возвращает 422; GET /health отвечает {"status": "ok"}
+
+# Сравнение моделей ML (дашборд)
+Запуск дашборда
+```
+streamlit run streamlit/app.py
+```
 
